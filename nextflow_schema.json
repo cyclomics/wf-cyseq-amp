@@ -87,22 +87,6 @@
                 }
             ]
         },
-        "output": {
-            "title": "Output Options",
-            "type": "object",
-            "fa_icon": "fas fa-arrow-left",
-            "description": "Parameters for saving and naming workflow outputs",
-            "properties": {
-                "output_dir": {
-                    "title": "Output directory name",
-                    "type": "string",
-                    "default": "output",
-                    "format": "directory-path",
-                    "description": "Name of the output directory for all workflow results. This directory will be saved within a unique run-specific folder."
-                }
-            },
-            "required": ["output_dir"]
-        },
         "advanced": {
             "title": "Advanced Options",
             "type": "object",
@@ -169,9 +153,6 @@
     "allOf": [
         {
             "$ref": "#/definitions/input"
-        },
-        {
-            "$ref": "#/definitions/output"
         },
         {
             "$ref": "#/definitions/advanced"
