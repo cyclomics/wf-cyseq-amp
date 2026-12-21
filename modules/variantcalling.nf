@@ -1,4 +1,4 @@
-include { FilterBidirectionalAlignments } from './alignment'
+include { FilterBidirectionalAlignments; PosSortIndexAlignments; SubsampleAlignments } from './alignment'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -14,8 +14,10 @@ workflow call_variants {
 
     main:
         FilterBidirectionalAlignments(reads_aligned)
+        SubsampleAlignments(FilterBidirectionalAlignments.out)
+        PosSortIndexAlignments(SubsampleAlignments.out)
 
-        CallVariantsLofreq(FilterBidirectionalAlignments.out, reference, regions)
+        CallVariantsLofreq(PosSortIndexAlignments.out, reference, regions)
         FilterVcf(CallVariantsLofreq.out)
         ReformatVcf(FilterVcf.out)
 

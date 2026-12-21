@@ -93,12 +93,31 @@ process FilterBidirectionalAlignments {
         tuple val(sample_id), val(file_id), path(bam), path(bai)
 
     output:
-        tuple val(sample_id), val(file_id), path("${file_id}.filtered.bam"), path("${file_id}.filtered.bai")
+        tuple val(sample_id), val(file_id), path("${file_id}.filtered.bam"), path("${file_id}.filtered.bam.bai")
 
     script:
         """
         samtools view -b -F 2304 ${bam} > ${file_id}.filtered.bam
-        samtools index ${file_id}.filtered.bam ${file_id}.filtered.bai
+        samtools index ${file_id}.filtered.bam
+        """
+}
+
+process SubsampleAlignments {
+    container params.containers.rasusa
+    cpus 8
+    memory 5.GB
+
+    input:
+        tuple val(sample_id), val(file_id), path(bam), path(bai)
+
+    output:
+        tuple val(sample_id), val(file_id), path("${file_id}.subsampled.bam")
+
+    script:
+        """
+        rasusa aln -@ ${task.cpus} -c 100000 -s 42 --strategy fetch \\
+        -o ${file_id}.subsampled.bam \\
+        ${bam}
         """
 }
 
