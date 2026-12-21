@@ -25,7 +25,7 @@ workflow merge_consensus {
 process Minimap2Align {
     container params.containers.minimap2
     cpus 4
-    memory 15.GB
+    memory 20.GB
 
     input:
         tuple val(sample_id), val(file_id), path(fq)

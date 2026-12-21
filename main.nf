@@ -80,9 +80,9 @@ workflow {
 
     PrepareGenome(genome_info)
 
-    ch_for_subset = params.skip_reference_subset
-        ? channel.empty()
-        : PrepareGenome.out
+    ch_for_subset = params.subset_reference
+        ? PrepareGenome.out
+        : channel.empty()
 
     SubsetGenome(ch_for_subset, ch_regions)
 

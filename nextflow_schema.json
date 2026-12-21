@@ -40,6 +40,13 @@
                     "description": "Select the reference genome.",
                     "help_text": "Reference genome to be used for consensus, alignment and variant calling.\nThe selected genome data will be downloaded automatically Additionally, option 'demo' will download the Escherichia Lambda phage genome reference, and will inactivate variant annotation."
                 },
+                "subset_reference": {
+                    "title": "Subset reference genome",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Subset the reference genome to only include the chromosomes for which there are regions of interest.",
+                    "help_text": "If set to true, the reference genome will be subsetted to only include the chromosomes for which there are regions of interest. This can reduce memory usage and speed up the analysis."
+                },
                 "panel": {
                     "title": "Amplicon panel",
                     "type": "string",

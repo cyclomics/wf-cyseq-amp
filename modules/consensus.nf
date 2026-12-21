@@ -52,7 +52,7 @@ process CyseqConsensus {
     publishDir { "${params.output_dir}/${sample_id}/consensus" }, mode: 'copy', overwrite: true
     container params.containers.cyseqtools
     cpus 8 // cpus = n + 4
-    memory { 10.GB * task.attempt }
+    memory { 20.GB * task.attempt }
     errorStrategy { task.exitStatus in [137, 140] ? 'retry' : 'finish' }
     maxRetries 3
 
